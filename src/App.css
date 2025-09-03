@@ -88,6 +88,12 @@ input, select{
   width: 100%;
 }
 
+.erro{
+  color: #d9534f;
+  margin: 10px 0 10px 3px;
+  font-size: 14px;
+}
+
 /* filtro.jsx e pesquisa.jsx */
 .filtro, .pesquisa{
   border-bottom: 1px solid #555;

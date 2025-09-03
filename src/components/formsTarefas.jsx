@@ -4,16 +4,23 @@ const formsTarefas = ({addTarefa}) => {
     // recebe o valor dos inputs
     const [titulo, setTitulo] = useState("");
     const [categoria, setCategoria] = useState("");
-
+    const [erroForm, setErroForm] = useState("");
+    
     // trata do envio do botão
     const enviar = (e) => {
         e.preventDefault();
-        if(!titulo || !categoria) return;
+        if(!titulo || !categoria){
+            setErroForm("Por favor, preencha todos os campos!");
+            setTimeout(() => setErroForm(""), 3000);
+            
+            return;
+        };
 
         // adicionar tudo
         addTarefa(titulo, categoria);
         setTitulo("");
         setCategoria("");
+        setErroForm("");
     }
 
     return (
@@ -34,6 +41,8 @@ const formsTarefas = ({addTarefa}) => {
                     <option value="projeto">Projeto</option>
                     <option value="estudos">Estudos</option>
                 </select>
+
+                {erroForm && <p className='erro'>{erroForm}</p>}
 
                 <button type="submit">Criar tarefa</button>
             </form>

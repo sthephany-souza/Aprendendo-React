@@ -9,7 +9,12 @@ const tarefas = ({ tarefas, deletaTarefa, concluirTarefa }) => {
             </div>
 
             <div>
-                <button className="completar" onClick={() => concluirTarefa(tarefas.id)}>Completar</button>
+                {tarefas.concluido ? (
+                    <button className="desfazer" onClick={() => concluirTarefa(tarefas.id)}>Desfazer</button>
+                ) : (
+                    <button className="completar" onClick={() => concluirTarefa(tarefas.id)}>Completar</button>
+                )}
+                
                 <button className="deletar" onClick={() => deletaTarefa(tarefas.id)}>X</button>
             </div>
         </div >
